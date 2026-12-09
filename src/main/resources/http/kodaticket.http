@@ -4,7 +4,7 @@
 GET {{baseUrl}}/tickets/all
 
 ### Get all tickets with pagination
-GET {{baseUrl}}/tickets?afterId=1&size=1
+GET {{baseUrl}}/tickets?afterId=1&size=2
 
 ### Get ticket by id
 GET {{baseUrl}}/tickets/1
@@ -40,5 +40,5 @@ Content-Type: application/json
 DELETE {{baseUrl}}/tickets/1
 
 ### Check Export feature
-GET {{baseUrl}}//tickets/export
+GET {{baseUrl}}/tickets/export
 Accept: application/json

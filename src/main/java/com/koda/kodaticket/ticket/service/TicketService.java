@@ -7,6 +7,7 @@ import java.util.concurrent.ConcurrentMap;
 
 import org.springframework.stereotype.Service;
 
+import com.koda.kodaticket.common.aspect.TrackExecutionTime;
 import com.koda.kodaticket.ticket.config.TicketProperties;
 import com.koda.kodaticket.ticket.dto.TicketDto;
 import com.koda.kodaticket.ticket.exception.InvalidTicketRequestException;
@@ -21,12 +22,18 @@ public class TicketService {
   private final TicketRepository repository;
   private final TicketProperties properties;
 
+  public Optional<Ticket> findByIdViaSelfInvocation(long id) {
+    return this.findById(id);
+  }
+
+  @TrackExecutionTime
   public Optional<Ticket> findById(long id) {
     validateId(id);
     return repository.findById(id);
   }
 
   // Get all with pagination
+  @TrackExecutionTime
   public TicketDto.page findPage(TicketDto.filterRequest filters) {
     if (filters.afterId() < 0) {
       throw new InvalidTicketRequestException("afterId tidak boleh negatif");
@@ -46,6 +53,7 @@ public class TicketService {
     return new TicketDto.page(items, nextCursor);
   }
 
+  @TrackExecutionTime
   public Ticket create(Ticket ticket) {
     Objects.requireNonNull(ticket, "Ticket tidak boleh null");
     validateTicketFields(
@@ -69,10 +77,12 @@ public class TicketService {
     return repository.create(normalizedTicket);
   }
 
+  @TrackExecutionTime
   public ConcurrentMap<Long, Ticket> findAll() {
     return repository.findAll();
   }
 
+  @TrackExecutionTime
   public Optional<Ticket> update(
       long id,
       String ticketNumber,
@@ -101,6 +111,7 @@ public class TicketService {
     });
   }
 
+  @TrackExecutionTime
   public boolean deleteById(long id) {
     validateId(id);
     return repository.deleteById(id);
