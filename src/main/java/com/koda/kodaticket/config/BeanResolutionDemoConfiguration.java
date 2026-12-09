@@ -4,8 +4,8 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Profile;
 
-import com.koda.kodaticket.repositories.InMemoryTicketRepository;
-import com.koda.kodaticket.repositories.interfaces.TicketRepository;
+import com.koda.kodaticket.ticket.repository.InMemoryTicketRepository;
+import com.koda.kodaticket.ticket.repository.TicketRepository;
 
 @Configuration(proxyBeanMethods = false)
 @Profile("dev")

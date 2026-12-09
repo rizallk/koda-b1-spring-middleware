@@ -14,7 +14,7 @@ POST {{baseUrl}}/tickets
 Content-Type: application/json
 
 {
-  "ticketNumber": "TKT-2026-001",
+  "ticketNumber": "TKT-2026-002",
   "title": "Aplikasi crash saat upload lampiran PDF",
   "description": "Terjadi error 500 ketika ukuran file melebihi 5MB di halaman pengajuan.",
   "reporterName": "Rizal Kadamong",

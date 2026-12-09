@@ -7,6 +7,8 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Profile;
 
+import com.koda.kodaticket.ticket.config.TicketProperties;
+
 @Configuration(proxyBeanMethods = false)
 @Profile("dev")
 public class DevelopmentConfiguration {
